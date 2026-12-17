@@ -3,226 +3,126 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>L2J Météo</title>
-<meta name="theme-color" content="#0D0D10">
-<style>
-  :root{--red:#E11D2E;--glass:rgba(255,255,255,.12);--stroke:rgba(255,255,255,.18)}
-  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-  html,body{margin:0;min-height:100%}
-  body{font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","Segoe UI",Roboto,Helvetica,Arial,sans-serif;
-       color:#fff;background:linear-gradient(180deg,#1b2a49 0%,#0d1626 55%,#080d16 100%);
-       background-attachment:fixed;transition:background .8s ease;-webkit-font-smoothing:antialiased}
-  #app{max-width:480px;margin:0 auto;padding:calc(16px + env(safe-area-inset-top)) 16px calc(28px + env(safe-area-inset-bottom));
-       display:flex;flex-direction:column;gap:14px;min-height:100vh}
-  .top{display:flex;align-items:center;justify-content:space-between;gap:10px}
-  .brand{font-size:11px;letter-spacing:.16em;font-weight:700;color:rgba(255,255,255,.75);display:flex;align-items:center;gap:7px}
-  .dot{width:7px;height:7px;border-radius:50%;background:var(--red);box-shadow:0 0 0 3px rgba(225,29,46,.25)}
-  .iconbtn{width:38px;height:38px;border-radius:50%;border:1px solid var(--stroke);background:var(--glass);
-           color:#fff;font-size:17px;display:grid;place-items:center;cursor:pointer;backdrop-filter:blur(12px)}
-  .iconbtn:active{transform:scale(.94)}
-  .hero{text-align:center;padding:6px 0 2px}
-  .city{font-size:30px;font-weight:600;letter-spacing:-.02em;line-height:1.1}
-  .temp{font-size:92px;font-weight:200;letter-spacing:-.05em;line-height:1;margin:5px 0 2px;
-        font-variant-numeric:tabular-nums;display:flex;justify-content:center;align-items:flex-start;gap:2px}
-  .temp span{font-size:38px;font-weight:300;margin-top:10px;opacity:.85}
-  .cond{font-size:15px;color:rgba(255,255,255,.85)}
-  .range{font-size:14px;color:rgba(255,255,255,.65);margin-top:3px}
-  .card{background:var(--glass);border:1px solid var(--stroke);border-radius:20px;padding:13px 14px;backdrop-filter:blur(18px) saturate(140%)}
-  .card h2{margin:0 0 10px;font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:rgba(255,255,255,.6)}
-  .hours{display:flex;gap:14px;overflow-x:auto;scrollbar-width:none;padding-bottom:2px}
-  .hours::-webkit-scrollbar{display:none}
-  .hour{min-width:52px;display:flex;flex-direction:column;align-items:center;gap:7px;font-size:13px}
-  .hour b{font-weight:500}
-  .hour .e{font-size:19px;line-height:1}
-  .hour .t{font-weight:600}
-  .hour .p{font-size:10px;color:#7cc4ff;min-height:12px}
-  .day{display:grid;grid-template-columns:46px 26px 40px 1fr 40px;align-items:center;gap:8px;padding:7px 0;font-size:14px}
-  .day+.day{border-top:1px solid rgba(255,255,255,.08)}
-  .day .e{font-size:16px;text-align:center}
-  .day .lo{color:rgba(255,255,255,.55);text-align:right;font-variant-numeric:tabular-nums}
-  .day .hi{text-align:right;font-variant-numeric:tabular-nums}
-  .track{height:5px;border-radius:99px;background:rgba(255,255,255,.14);position:relative;overflow:hidden}
-  .fill{position:absolute;top:0;bottom:0;border-radius:99px;background:linear-gradient(90deg,#5fc8ff,#ffd166,#ff8b5e)}
-  .grid{display:grid;grid-template-columns:1fr 1fr;gap:11px}
-  .stat{background:var(--glass);border:1px solid var(--stroke);border-radius:18px;padding:12px 14px;backdrop-filter:blur(18px)}
-  .stat .k{font-size:10.5px;letter-spacing:.09em;text-transform:uppercase;color:rgba(255,255,255,.55);font-weight:700}
-  .stat .v{font-size:21px;font-weight:600;margin-top:5px;font-variant-numeric:tabular-nums}
-  .foot{text-align:center;font-size:10.5px;color:rgba(255,255,255,.4);line-height:1.6;margin-top:2px}
-  .sheet{position:fixed;inset:0;background:rgba(6,10,18,.72);backdrop-filter:blur(8px);display:none;z-index:20;
-         align-items:flex-start;justify-content:center;padding:calc(56px + env(safe-area-inset-top)) 14px 14px}
-  .sheet.open{display:flex}
-  .panel{width:100%;max-width:452px;background:#131a26;border:1px solid rgba(255,255,255,.14);border-radius:22px;padding:14px;box-shadow:0 30px 80px rgba(0,0,0,.55)}
-  .panel input{width:100%;padding:13px 15px;border-radius:14px;border:1px solid rgba(255,255,255,.16);background:rgba(255,255,255,.07);
-               color:#fff;font-size:16px;outline:none}
-  .panel input::placeholder{color:rgba(255,255,255,.4)}
-  .results{list-style:none;margin:10px 0 0;padding:0;max-height:52vh;overflow:auto}
-  .results li{padding:12px 10px;border-radius:12px;cursor:pointer;display:flex;justify-content:space-between;gap:10px;font-size:15px}
-  .results li:active,.results li:hover{background:rgba(255,255,255,.08)}
-  .results small{color:rgba(255,255,255,.5)}
-  .close{position:absolute;top:calc(14px + env(safe-area-inset-top));right:16px}
-  .spin{opacity:.55}
-  @media (max-width:360px){.temp{font-size:76px}}
-</style>
+<meta name="theme-color" content="#08090C">
+<title>Météo — L2J</title>
+<meta name="description" content="Météo actuelle, prévisions horaires et à sept jours, vent, humidité, lever et coucher du soleil.">
+<link rel="stylesheet" href="styles.css">
 </head>
-<body>
-<div id="app">
-  <div class="top">
-    <div class="brand"><span class="dot"></span>L2J MÉTÉO</div>
-    <button class="iconbtn" id="openSearch" aria-label="Changer de ville">⌕</button>
+<body data-phase="day">
+<div class="sky" aria-hidden="true"><span class="sky__glow"></span></div>
+
+<header class="appbar">
+  <div class="appbar__inner">
+    <button class="city" id="cityBtn" aria-haspopup="dialog" aria-controls="searchSheet">
+      <span class="city__name" id="cityName">Choisir une ville</span>
+      <span class="city__meta" id="cityMeta">Météo locale</span>
+    </button>
+    <button class="iconbtn" id="refreshBtn" type="button" aria-label="Actualiser la météo">
+      <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path d="M20 11a8 8 0 1 0-2.34 5.66" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/><path d="M20 5v6h-6" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </button>
   </div>
+</header>
 
-  <div class="hero">
-    <div class="city" id="city">Paris</div>
-    <div class="temp" id="temp">—<span>°</span></div>
-    <div class="cond" id="cond">Chargement…</div>
-    <div class="range" id="range"></div>
+<main id="main" class="wrap">
+  <p class="sr-only" id="live" role="status" aria-live="polite"></p>
+
+  <section id="stateLoading" class="loading" aria-label="Chargement de la météo">
+    <div class="sk sk--place"></div>
+    <div class="sk sk--temp"></div>
+    <div class="sk sk--line"></div>
+    <div class="sk sk--card"></div>
+    <div class="sk sk--card sk--short"></div>
+  </section>
+
+  <section id="stateError" class="state" hidden>
+    <div class="state__icon" aria-hidden="true">
+      <svg viewBox="0 0 24 24" width="28" height="28"><path d="M12 8v5m0 3.5v.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.5" fill="none"/></svg>
+    </div>
+    <h2 class="state__title">Météo indisponible</h2>
+    <p class="state__text" id="errorText">La connexion au service météo a échoué.</p>
+    <button class="btn btn--primary" id="retryBtn" type="button">Réessayer</button>
+  </section>
+
+  <section id="stateEmpty" class="state" hidden>
+    <div class="state__icon" aria-hidden="true">
+      <svg viewBox="0 0 24 24" width="28" height="28"><path d="M4 17a4 4 0 0 1 .9-7.9A6 6 0 0 1 16.5 8.3 3.9 3.9 0 0 1 20 12" stroke="currentColor" stroke-width="1.5" fill="none" stroke-linecap="round"/><path d="M9 20h7" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+    </div>
+    <h2 class="state__title">Aucune ville suivie</h2>
+    <p class="state__text">Cherchez une ville pour afficher sa météo.</p>
+    <button class="btn btn--primary" id="emptySearchBtn" type="button">Chercher une ville</button>
+  </section>
+
+  <div id="content" hidden>
+    <section class="hero" aria-labelledby="heroPlace">
+      <p class="hero__place" id="heroPlace">—</p>
+      <p class="hero__temp" id="heroTemp"><span class="hero__num">—</span><span class="hero__deg">°</span></p>
+      <p class="hero__cond" id="heroCond">—</p>
+      <p class="hero__range" id="heroRange">—</p>
+      <p class="hero__felt" id="heroFelt"></p>
+    </section>
+
+    <section class="card" aria-labelledby="hourlyTitle">
+      <h2 class="card__title" id="hourlyTitle">Prochaines 24 heures</h2>
+      <div class="hourly" id="hourly" role="list" tabindex="0" aria-label="Prévisions heure par heure, faites défiler horizontalement"></div>
+    </section>
+
+    <section class="card" aria-labelledby="dailyTitle">
+      <div class="card__head">
+        <h2 class="card__title" id="dailyTitle">Prévisions</h2>
+        <div class="segmented" role="group" aria-label="Nombre de jours">
+          <button type="button" class="segmented__btn is-on" data-days="7" aria-pressed="true">7 jours</button>
+          <button type="button" class="segmented__btn" data-days="10" aria-pressed="false">10 jours</button>
+        </div>
+      </div>
+      <ul class="daily" id="daily"></ul>
+    </section>
+
+    <section class="metrics" id="metrics" aria-label="Détails de la météo"></section>
+
+    <section class="card sun" aria-labelledby="sunTitle">
+      <div class="card__head">
+        <h2 class="card__title" id="sunTitle">Soleil</h2>
+        <span class="card__hint" id="dayLength"></span>
+      </div>
+      <div class="sun__arc">
+        <svg viewBox="0 0 300 120" width="100%" height="120" aria-hidden="true" focusable="false">
+          <defs>
+            <linearGradient id="arcGrad" x1="0" y1="0" x2="1" y2="0">
+              <stop offset="0" stop-color="var(--accent)" stop-opacity=".25"/>
+              <stop offset=".5" stop-color="var(--accent)" stop-opacity=".95"/>
+              <stop offset="1" stop-color="var(--accent)" stop-opacity=".25"/>
+            </linearGradient>
+          </defs>
+          <path class="sun__path" d="M20 110 A130 100 0 0 1 280 110" fill="none" stroke="url(#arcGrad)" stroke-width="2.5" stroke-linecap="round"/>
+          <circle id="sunDot" class="sun__dot" cx="150" cy="15" r="5" fill="var(--accent)"/>
+          <line x1="20" y1="110" x2="280" y2="110" stroke="var(--border)" stroke-width="1"/>
+        </svg>
+      </div>
+      <div class="sun__times">
+        <div><span class="label">Lever</span><strong id="sunrise">—</strong></div>
+        <div class="align-end"><span class="label">Coucher</span><strong id="sunset">—</strong></div>
+      </div>
+    </section>
+
+    <p class="foot">Données Open-Meteo · <span id="updated">—</span></p>
   </div>
+</main>
 
-  <div class="card">
-    <h2>Prochaines 24 heures</h2>
-    <div class="hours" id="hours"></div>
-  </div>
+<dialog id="searchSheet" class="sheet" aria-labelledby="sheetTitle">
+  <form class="sheet__form" method="dialog" id="searchForm">
+    <h2 class="sr-only" id="sheetTitle">Rechercher une ville</h2>
+    <div class="field">
+      <svg class="field__icon" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="11" cy="11" r="6.5" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M16 16l4.5 4.5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+      <input id="searchInput" class="field__input" type="search" inputmode="search" autocomplete="off" spellcheck="false" placeholder="Ville, code postal" aria-label="Nom de la ville" aria-describedby="searchHelp">
+      <button type="button" class="field__clear" id="clearSearch" aria-label="Effacer la recherche" hidden>✕</button>
+    </div>
+    <p id="searchHelp" class="sr-only">Saisissez au moins deux lettres, puis choisissez une ville dans la liste.</p>
+    <ul class="results" id="results" role="listbox" aria-label="Villes trouvées"></ul>
+    <p class="results__empty" id="resultsEmpty" hidden>Aucune ville trouvée.</p>
+    <button type="button" class="btn btn--ghost sheet__close" id="closeSheet">Fermer</button>
+  </form>
+</dialog>
 
-  <div class="card">
-    <h2>Prévisions 7 jours</h2>
-    <div id="daily"></div>
-  </div>
-
-  <div class="grid">
-    <div class="stat"><div class="k">Ressenti</div><div class="v" id="feels">—</div></div>
-    <div class="stat"><div class="k">Vent</div><div class="v" id="wind">—</div></div>
-    <div class="stat"><div class="k">Humidité</div><div class="v" id="hum">—</div></div>
-    <div class="stat"><div class="k">Lever / coucher</div><div class="v" id="sun" style="font-size:16px">—</div></div>
-  </div>
-
-  <div class="foot">
-    Recopie réalisée avec replica-suite · code L2J<br>
-    Données Open-Meteo, mises à jour en direct
-  </div>
-</div>
-
-<div class="sheet" id="sheet">
-  <button class="iconbtn close" id="closeSearch" aria-label="Fermer">✕</button>
-  <div class="panel">
-    <input id="q" type="search" placeholder="Rechercher une ville" autocomplete="off">
-    <ul class="results" id="results"></ul>
-  </div>
-</div>
-
-<script>
-const W = {
-  0:["Ciel dégagé","☀️"],1:["Peu nuageux","🌤️"],2:["Partiellement nuageux","⛅"],3:["Couvert","☁️"],
-  45:["Brouillard","🌫️"],48:["Brouillard givrant","🌫️"],
-  51:["Bruine légère","🌦️"],53:["Bruine","🌦️"],55:["Bruine dense","🌦️"],56:["Bruine verglaçante","🌧️"],57:["Bruine verglaçante","🌧️"],
-  61:["Pluie légère","🌧️"],63:["Pluie","🌧️"],65:["Forte pluie","🌧️"],66:["Pluie verglaçante","🌧️"],67:["Pluie verglaçante","🌧️"],
-  71:["Neige légère","🌨️"],73:["Neige","🌨️"],75:["Forte neige","🌨️"],77:["Grains de neige","🌨️"],
-  80:["Averses légères","🌦️"],81:["Averses","🌦️"],82:["Fortes averses","⛈️"],85:["Averses de neige","🌨️"],86:["Fortes averses de neige","🌨️"],
-  95:["Orage","⛈️"],96:["Orage avec grêle","⛈️"],99:["Orage violent","⛈️"]
-};
-const memo = c => W[c] || ["Temps variable","🌥️"];
-const sky = (code, day) => {
-  if (code >= 95) return "linear-gradient(180deg,#2b2350 0%,#141226 60%,#08060f 100%)";
-  if (code >= 71 && code <= 86) return "linear-gradient(180deg,#4a5a70 0%,#22303f 60%,#0d151c 100%)";
-  if (code >= 51) return "linear-gradient(180deg,#243b52 0%,#14202e 60%,#080d14 100%)";
-  if (code >= 45) return "linear-gradient(180deg,#3a4450 0%,#1d242c 60%,#0b0f14 100%)";
-  if (code >= 3) return "linear-gradient(180deg,#33465e 0%,#1a2433 60%,#090e15 100%)";
-  return day ? "linear-gradient(180deg,#2f6fb5 0%,#1b3f6e 55%,#0b1526 100%)"
-             : "linear-gradient(180deg,#182a4a 0%,#0d1626 55%,#070b12 100%)";
-};
-const $ = id => document.getElementById(id);
-const fmtHour = iso => new Date(iso).toLocaleTimeString("fr-FR",{hour:"2-digit"}).replace(":00"," h");
-const fmtDay = (iso,i) => i===0 ? "Auj." : i===1 ? "Dem." : new Date(iso+"T12:00").toLocaleDateString("fr-FR",{weekday:"short"});
-
-let last = null;
-
-function paint(d){
-  last = d;
-  const cur = d.current, dd = d.daily, hh = d.hourly;
-  $("city").textContent = d.place;
-  $("temp").innerHTML = Math.round(cur.temperature_2m) + "<span>°</span>";
-  const [label, emoji] = memo(cur.weather_code);
-  $("cond").textContent = emoji + "  " + label;
-  $("range").textContent = "Max " + Math.round(dd.temperature_2m_max[0]) + "°  ·  Min " + Math.round(dd.temperature_2m_min[0]) + "°";
-  document.body.style.background = sky(cur.weather_code, cur.is_day === 1);
-
-  const now = new Date();
-  const start = hh.time.findIndex(t => new Date(t) >= new Date(now.getTime() - 30*60000));
-  const from = Math.max(0, start);
-  $("hours").innerHTML = hh.time.slice(from, from+24).map((t,i) => {
-    const idx = from + i, p = hh.precipitation_probability[idx];
-    return `<div class="hour"><b>${i===0 ? "Maint." : fmtHour(t)}</b>
-      <span class="e">${memo(hh.weather_code[idx])[1]}</span>
-      <span class="t">${Math.round(hh.temperature_2m[idx])}°</span>
-      <span class="p">${p >= 25 ? p + "%" : ""}</span></div>`;
-  }).join("");
-
-  const week = dd.temperature_2m_min.concat(dd.temperature_2m_max);
-  const lo = Math.min(...week), hi = Math.max(...week), span = Math.max(1, hi - lo);
-  $("daily").innerHTML = dd.time.map((t,i) => {
-    const a = (dd.temperature_2m_min[i] - lo) / span * 100;
-    const b = (dd.temperature_2m_max[i] - lo) / span * 100;
-    return `<div class="day"><b>${fmtDay(t,i)}</b><span class="e">${memo(dd.weather_code[i])[1]}</span>
-      <span class="lo">${Math.round(dd.temperature_2m_min[i])}°</span>
-      <div class="track"><div class="fill" style="left:${a}%;width:${Math.max(6,b-a)}%"></div></div>
-      <span class="hi">${Math.round(dd.temperature_2m_max[i])}°</span></div>`;
-  }).join("");
-
-  $("feels").textContent = Math.round(cur.apparent_temperature) + "°";
-  $("wind").textContent = Math.round(cur.wind_speed_10m) + " km/h";
-  $("hum").textContent = Math.round(cur.relative_humidity_2m) + " %";
-  const s = id => new Date(dd[id][0]).toLocaleTimeString("fr-FR",{hour:"2-digit",minute:"2-digit"});
-  $("sun").textContent = s("sunrise") + "  /  " + s("sunset");
-  localStorage.setItem("l2j_meteo", JSON.stringify({name:d.place, lat:d.lat, lon:d.lon}));
-}
-
-async function load(place){
-  $("cond").classList.add("spin");
-  const u = "https://api.open-meteo.com/v1/forecast?latitude=" + place.lat + "&longitude=" + place.lon +
-    "&current=temperature_2m,apparent_temperature,relative_humidity_2m,wind_speed_10m,weather_code,is_day" +
-    "&hourly=temperature_2m,weather_code,precipitation_probability" +
-    "&daily=weather_code,temperature_2m_max,temperature_2m_min,sunrise,sunset" +
-    "&timezone=auto&forecast_days=7&wind_speed_unit=kmh&past_hours=1";
-  try{
-    const r = await fetch(u), d = await r.json();
-    d.place = place.name; d.lat = place.lat; d.lon = place.lon;
-    paint(d);
-  }catch(e){
-    $("cond").textContent = "Impossible de charger les données";
-  }finally{
-    $("cond").classList.remove("spin");
-  }
-}
-
-async function search(q){
-  if(q.trim().length < 2){ $("results").innerHTML = ""; return; }
-  try{
-    const r = await fetch("https://geocoding-api.open-meteo.com/v1/search?name=" + encodeURIComponent(q) +
-      "&count=7&language=fr&format=json");
-    const d = await r.json();
-    const list = d.results || [];
-    $("results").innerHTML = list.length
-      ? list.map((c,i) => `<li data-i="${i}"><span>${c.name}</span><small>${[c.admin1,c.country].filter(Boolean).join(", ")}</small></li>`).join("")
-      : `<li><small>Aucune ville trouvée</small></li>`;
-    window.__res = list;
-  }catch(e){ $("results").innerHTML = `<li><small>Recherche indisponible</small></li>`; }
-}
-
-$("openSearch").onclick = () => { $("sheet").classList.add("open"); $("q").focus(); };
-$("closeSearch").onclick = () => $("sheet").classList.remove("open");
-$("sheet").addEventListener("click", e => { if(e.target.id === "sheet") $("sheet").classList.remove("open"); });
-let tId;
-$("q").addEventListener("input", e => { clearTimeout(tId); const v = e.target.value; tId = setTimeout(() => search(v), 220); });
-$("results").addEventListener("click", e => {
-  const li = e.target.closest("li[data-i]"); if(!li) return;
-  const c = window.__res[+li.dataset.i];
-  $("sheet").classList.remove("open"); $("q").value = ""; $("results").innerHTML = "";
-  load({name:c.name, lat:c.latitude, lon:c.longitude});
-});
-
-(function init(){
-  const saved = JSON.parse(localStorage.getItem("l2j_meteo") || "null");
-  load(saved || {name:"Paris", lat:48.8566, lon:2.3522});
-})();
-</script>
+<script src="app.js"></script>
 </body>
 </html>
