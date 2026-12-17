@@ -380,3 +380,6 @@ body{
   }
   .sky::before, .sky__glow{ transition: none; }
 }
+
+/* the hidden attribute must beat layout display rules */
+[hidden]{ display: none !important; }
