@@ -228,7 +228,7 @@ body{
 .daily{ list-style: none; margin: 0; padding: 0; display: grid; }
 .day{
   display: grid;
-  grid-template-columns: 5.8rem 1.6rem 1fr auto;
+  grid-template-columns: 5.6rem 1.5rem 2.6rem auto;
   align-items: center; gap: var(--sp-3);
   padding: var(--sp-3) 0;
   border-top: 1px solid var(--border);
@@ -236,7 +236,8 @@ body{
 .day:first-child{ border-top: 0; }
 .day__name{ font-size: var(--fs-15); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .day__icon{ display: grid; place-items: center; color: var(--text-muted); }
-.day__pop{ font-size: var(--fs-11); color: var(--text-dim); font-variant-numeric: tabular-nums; min-width: 2.4em; }
+.day__icon svg{ stroke-width: 1.7; }
+.day__pop{ font-size: var(--fs-11); color: var(--text-dim); font-variant-numeric: tabular-nums; text-align: right; }
 .day__bar{ display: none; }
 .day__temps{ display: flex; gap: var(--sp-2); font-variant-numeric: tabular-nums; min-width: 5.4rem; justify-content: flex-end; }
 .day__min{ color: var(--text-dim); }
@@ -244,7 +245,7 @@ body{
 
 /* range bar: shown when there is room */
 @media (min-width: 420px){
-  .day{ grid-template-columns: 5.8rem 1.6rem 2.4rem 1fr auto; }
+  .day{ grid-template-columns: 5.6rem 1.5rem 2.6rem 1fr auto; }
   .day__bar{ display: block; position: relative; height: 4px; border-radius: var(--r-full); background: rgba(255,255,255,.08); }
   .day__bar span{
     position: absolute; top: 0; bottom: 0; border-radius: var(--r-full);
