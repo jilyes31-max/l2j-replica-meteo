@@ -282,7 +282,7 @@ function renderMetrics(data) {
     metric('Humidité', 'drop', round(c.relative_humidity_2m) ?? '—', ' %', c.relative_humidity_2m >= 80 ? 'Air très humide' : c.relative_humidity_2m <= 35 ? 'Air sec' : 'Confortable'),
     metric('Indice UV', 'uv', uv === null || uv === undefined ? '—' : Math.round(uv), '', uvLabel(uv)),
     metric('Pression', 'gauge', round(c.pressure_msl ?? c.surface_pressure) ?? '—', ' hPa', (c.pressure_msl ?? 1013) < 1005 ? 'Basse, instable' : (c.pressure_msl ?? 1013) > 1022 ? 'Haute, stable' : 'Normale'),
-    metric('Pluie aujourd\'hui', 'rain', Math.round((d.precipitation_sum?.[0] ?? 0) * 10) / 10, ' mm', `${d.precipitation_probability_max?.[0] ?? 0} % de risque`),
+    metric('Pluie', 'rain', Math.round((d.precipitation_sum?.[0] ?? 0) * 10) / 10, ' mm', `${d.precipitation_probability_max?.[0] ?? 0} % de risque`),
     metric('Nuages', 'cloud', round(c.cloud_cover) ?? '—', ' %', 'Couverture du ciel')
   ].join('');
 }
